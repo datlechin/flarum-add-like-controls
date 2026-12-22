@@ -141,8 +141,9 @@ class LikesTheFirstPostFromTheListTest extends TestCase
         $few = $this->countQueries();
 
         foreach (range(3, 8) as $id) {
-            $this->database()->table('discussions')->insert(['id' => $id, 'title' => "Discussion $id", 'slug' => "discussion-$id", 'created_at' => Carbon::now(), 'last_posted_at' => Carbon::now(), 'user_id' => 3, 'first_post_id' => $id, 'comment_count' => 1, 'last_post_number' => 1]);
+            $this->database()->table('discussions')->insert(['id' => $id, 'title' => "Discussion $id", 'slug' => "discussion-$id", 'created_at' => Carbon::now(), 'last_posted_at' => Carbon::now(), 'user_id' => 3, 'comment_count' => 1, 'last_post_number' => 1]);
             $this->database()->table('posts')->insert(['id' => $id, 'number' => 1, 'discussion_id' => $id, 'created_at' => Carbon::now(), 'user_id' => 3, 'type' => 'comment', 'content' => '<t><p>Post</p></t>']);
+            $this->database()->table('discussions')->where('id', $id)->update(['first_post_id' => $id]);
         }
 
         $this->assertSame($few, $this->countQueries());
