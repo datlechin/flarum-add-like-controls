@@ -16,7 +16,7 @@ The options are shown to signed-in users in every discussion list.
 
 ## Installation
 
-Requires Flarum 2.0.
+Requires Flarum 2.0 and PHP 8.2.
 
 ```sh
 composer require datlechin/flarum-add-like-controls:"*"

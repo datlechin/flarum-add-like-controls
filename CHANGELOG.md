@@ -6,8 +6,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-Requires Flarum 2.0.
-
 ### Changed
 
 - **Breaking:** Requires Flarum 2.0 and PHP 8.2.
@@ -20,5 +18,6 @@ Requires Flarum 2.0.
 - Like was shown without the "Like posts" permission, and on your own posts when Likes does not allow it.
 - An ignored discussion had two Unignore options.
 - The discussion controls failed to open when Subscriptions was disabled.
+- Mark unread did nothing on discussions marked read with Mark all as read. It is now hidden there.
 
 [Unreleased]: https://github.com/datlechin/flarum-add-like-controls/compare/v1.0.6...HEAD
