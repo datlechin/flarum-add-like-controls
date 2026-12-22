@@ -10,23 +10,28 @@ import type Mithril from 'mithril';
 
 export default function addDiscussionControls() {
   extend(DiscussionControls, 'userControls', function (items: ItemList<Mithril.Children>, discussion: Discussion, context: Component) {
-    if (!app.session.user || context instanceof DiscussionPage || discussion.isHidden()) return;
+    const user = app.session.user;
 
-    const isRead = discussion.isRead();
+    if (!user || context instanceof DiscussionPage || discussion.isHidden()) return;
 
-    items.add(
-      'markAsRead',
-      <Button
-        icon={isRead ? 'fas fa-check-circle' : 'far fa-check-circle'}
-        onclick={() => discussion.save(isRead ? { unread: true } : { lastReadPostNumber: discussion.lastPostNumber() })}
-      >
-        {app.translator.trans(
-          isRead
-            ? 'datlechin-add-like-controls.forum.discussion_controls.mark_unread_button'
-            : 'datlechin-add-like-controls.forum.discussion_controls.mark_read_button'
-        )}
-      </Button>
-    );
+    // A discussion last posted in before "Mark all as read" is always read, so Mark unread would do nothing.
+    if ((user.markedAllAsReadAt()?.getTime() ?? 0) < (discussion.lastPostedAt()?.getTime() ?? 0)) {
+      const isRead = discussion.isRead();
+
+      items.add(
+        'markAsRead',
+        <Button
+          icon={isRead ? 'fas fa-check-circle' : 'far fa-check-circle'}
+          onclick={() => discussion.save(isRead ? { unread: true } : { lastReadPostNumber: discussion.lastPostNumber() })}
+        >
+          {app.translator.trans(
+            isRead
+              ? 'datlechin-add-like-controls.forum.discussion_controls.mark_unread_button'
+              : 'datlechin-add-like-controls.forum.discussion_controls.mark_read_button'
+          )}
+        </Button>
+      );
+    }
 
     if (discussion.canLikeFirstPost()) {
       const isLiked = discussion.isFirstPostLiked();
