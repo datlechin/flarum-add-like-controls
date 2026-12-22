@@ -104,9 +104,17 @@ class LikesTheFirstPostFromTheListTest extends TestCase
     #[Test]
     public function the_list_shows_only_the_members_own_like(): void
     {
-        $this->database()->table('post_likes')->insert(['post_id' => 1, 'user_id' => 3, 'created_at' => Carbon::now()]);
+        $this->likeThePost(3);
 
         $this->assertFalse($this->listed(1)['isFirstPostLiked']);
+    }
+
+    #[Test]
+    public function the_list_shows_a_like_made_on_the_post(): void
+    {
+        $this->likeThePost(2);
+
+        $this->assertTrue($this->listed(1)['isFirstPostLiked']);
     }
 
     #[Test]
@@ -183,6 +191,22 @@ class LikesTheFirstPostFromTheListTest extends TestCase
                 ],
             ],
         ]));
+    }
+
+    private function likeThePost(int $userId): void
+    {
+        $response = $this->send($this->request('PATCH', '/api/posts/1', [
+            'authenticatedAs' => $userId,
+            'json' => [
+                'data' => [
+                    'type' => 'posts',
+                    'id' => '1',
+                    'attributes' => ['isLiked' => true],
+                ],
+            ],
+        ]));
+
+        $this->assertSame(200, $response->getStatusCode(), (string) $response->getBody());
     }
 
     private function likes(int $postId): bool

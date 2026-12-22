@@ -67,9 +67,7 @@ class MarksADiscussionUnreadTest extends TestCase
     #[Test]
     public function marking_unread_keeps_the_subscription(): void
     {
-        $this->database()->table('discussion_user')->insert([
-            'discussion_id' => 1, 'user_id' => 2, 'last_read_post_number' => 2, 'last_read_at' => Carbon::now(), 'subscription' => 'follow',
-        ]);
+        $this->update(['lastReadPostNumber' => 2, 'subscription' => 'follow']);
 
         $this->update(['unread' => true]);
 
@@ -93,9 +91,7 @@ class MarksADiscussionUnreadTest extends TestCase
     #[Test]
     public function only_the_members_own_state_changes(): void
     {
-        $this->database()->table('discussion_user')->insert([
-            'discussion_id' => 1, 'user_id' => 1, 'last_read_post_number' => 2, 'last_read_at' => Carbon::now(),
-        ]);
+        $this->update(['lastReadPostNumber' => 2], 1);
 
         $this->update(['unread' => true]);
 
@@ -113,10 +109,10 @@ class MarksADiscussionUnreadTest extends TestCase
     /**
      * @param array<string, mixed> $attributes
      */
-    private function update(array $attributes): ResponseInterface
+    private function update(array $attributes, int $userId = 2): ResponseInterface
     {
         return $this->send($this->request('PATCH', '/api/discussions/1', [
-            'authenticatedAs' => 2,
+            'authenticatedAs' => $userId,
             'json' => [
                 'data' => [
                     'type' => 'discussions',
