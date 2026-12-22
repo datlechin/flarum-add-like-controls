@@ -11,8 +11,11 @@
 
 namespace Datlechin\AddLikeControls;
 
-use Flarum\Discussion\Event\Saving;
+use Flarum\Api\Endpoint;
+use Flarum\Api\Resource\DiscussionResource;
+use Flarum\Discussion\Discussion;
 use Flarum\Extend;
+use Flarum\User\User;
 
 return [
     (new Extend\Frontend('forum'))
@@ -20,6 +23,17 @@ return [
 
     new Extend\Locales(__DIR__.'/locale'),
 
-    (new Extend\Event())
-        ->listen(Saving::class, Listeners\MarkUnread::class),
+    (new Extend\ApiResource(DiscussionResource::class))
+        ->fields(Api\DiscussionResourceFields::class),
+
+    (new Extend\Conditional())
+        ->whenExtensionEnabled('flarum-likes', fn () => [
+            (new Extend\Model(Discussion::class))
+                ->belongsToMany('firstPostLikes', User::class, 'post_likes', 'post_id', 'user_id', 'first_post_id'),
+
+            (new Extend\ApiResource(DiscussionResource::class))
+                ->fields(Api\FirstPostLikeFields::class)
+                ->endpoint([Endpoint\Index::class, Endpoint\Update::class], fn (Endpoint\Index|Endpoint\Update $endpoint) => $endpoint
+                    ->beforeSerialization((new Api\LoadFirstPostLikes)(...))),
+        ]),
 ];

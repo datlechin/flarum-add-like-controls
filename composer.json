@@ -1,62 +1,107 @@
 {
-  "name": "datlechin/flarum-add-like-controls",
-  "description": "Add Like and Ignore option to Discussion Controls",
-  "keywords": [
-    "flarum",
-    "flarum-extension",
-    "discussion controls"
-  ],
-  "type": "flarum-extension",
-  "license": "MIT",
-  "require": {
-    "flarum/core": "1.8.20"
-  },
-  "authors": [
-    {
-      "name": "Ngo Quoc Dat",
-      "email": "datlechin@gmail.com",
-      "role": "Developer"
-    }
-  ],
-  "support": {
-    "source": "https://github.com/datlechin/flarum-add-like-controls",
-    "forum": "https://discuss.flarum.org/d/29523"
-  },
-  "homepage": "https://ngoquocdat.com",
-  "autoload": {
-    "psr-4": {
-      "Datlechin\\AddLikeControls\\": "src/"
-    }
-  },
-  "extra": {
-    "flarum-extension": {
-      "title": "Add Like Controls",
-      "category": "feature",
-      "icon": {
-        "name": "fas fa-thumbs-up",
-        "backgroundColor": "#D3241C",
-        "color": "#fff"
-      }
+    "name": "datlechin/flarum-add-like-controls",
+    "description": "Adds Like, Ignore and Mark read options to the discussion controls in the discussion list.",
+    "keywords": [
+        "flarum",
+        "flarum-extension",
+        "discussion controls",
+        "likes"
+    ],
+    "type": "flarum-extension",
+    "license": "MIT",
+    "support": {
+        "issues": "https://github.com/datlechin/flarum-add-like-controls/issues",
+        "source": "https://github.com/datlechin/flarum-add-like-controls",
+        "forum": "https://discuss.flarum.org/d/29523"
     },
-    "flarum-cli": {
-      "modules": {
-        "admin": false,
-        "forum": true,
-        "js": true,
-        "css": false,
-        "jsCommon": false,
-        "gitConf": true,
-        "githubActions": true,
-        "prettier": true,
-        "typescript": false,
-        "bundlewatch": false,
-        "backendTesting": false,
-        "editorConfig": true,
-        "styleci": true
-      }
+    "homepage": "https://nqd.vn",
+    "funding": [
+        {
+            "type": "github",
+            "url": "https://github.com/sponsors/datlechin"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "flarum/core": "^2.0"
+    },
+    "authors": [
+        {
+            "name": "Ngo Quoc Dat",
+            "email": "datlechin@gmail.com",
+            "role": "Developer"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Datlechin\\AddLikeControls\\": "src/"
+        }
+    },
+    "extra": {
+        "flarum-extension": {
+            "title": "Add Like Controls",
+            "category": "feature",
+            "icon": {
+                "name": "fas fa-thumbs-up",
+                "color": "#fff",
+                "backgroundColor": "#D3241C"
+            },
+            "optional-dependencies": [
+                "flarum-likes",
+                "flarum-subscriptions"
+            ]
+        },
+        "flarum-cli": {
+            "modules": {
+                "admin": false,
+                "forum": true,
+                "js": true,
+                "jsCommon": false,
+                "css": false,
+                "locale": true,
+                "gitConf": true,
+                "githubActions": true,
+                "prettier": true,
+                "typescript": true,
+                "bundlewatch": false,
+                "frontendTesting": false,
+                "backendTesting": true,
+                "phpstan": true,
+                "editorConfig": true,
+                "styleci": true
+            }
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "autoload-dev": {
+        "psr-4": {
+            "Datlechin\\AddLikeControls\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": [
+            "@test:integration"
+        ],
+        "test:integration": "phpunit -c tests/phpunit.integration.xml",
+        "test:setup": "@php tests/integration/setup.php",
+        "analyse:phpstan": [
+            "@php tests/phpstan-setup.php",
+            "phpstan analyse"
+        ],
+        "clear-cache:phpstan": "phpstan clear-result-cache"
+    },
+    "scripts-descriptions": {
+        "test": "Runs all tests.",
+        "test:integration": "Runs all integration tests.",
+        "test:setup": "Sets up a database for use with integration tests. Execute this only once.",
+        "analyse:phpstan": "Run static analysis"
+    },
+    "require-dev": {
+        "flarum/testing": "^2.0",
+        "flarum/phpstan": "^2.0",
+        "flarum/likes": "*",
+        "flarum/subscriptions": "*",
+        "laravel/pint": "^1.18"
     }
-  },
-  "extiverse": {
-    "discuss": "https://discuss.flarum.org/d/29523"
-  }
 }

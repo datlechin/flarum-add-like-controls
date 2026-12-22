@@ -1,19 +1,22 @@
 # Add Like Controls
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg) [![Latest Stable Version](https://img.shields.io/packagist/v/datlechin/flarum-add-like-controls.svg)](https://packagist.org/packages/datlechin/flarum-add-like-controls) [![Total Downloads](https://img.shields.io/packagist/dt/datlechin/flarum-add-like-controls.svg)](https://packagist.org/packages/datlechin/flarum-add-like-controls)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md) [![Latest Stable Version](https://img.shields.io/packagist/v/datlechin/flarum-add-like-controls.svg)](https://packagist.org/packages/datlechin/flarum-add-like-controls) [![Total Downloads](https://img.shields.io/packagist/dt/datlechin/flarum-add-like-controls.svg)](https://packagist.org/packages/datlechin/flarum-add-like-controls) [![Sponsor](https://img.shields.io/github/sponsors/datlechin?logo=githubsponsors&label=Sponsor)](https://github.com/sponsors/datlechin)
 
-A [Flarum](http://flarum.org) extension.
+A [Flarum](https://flarum.org) extension. Adds Like, Ignore and Mark read options to the discussion controls in the discussion list.
 
-### Features:
-- Add **Like/Unlike** option to Discussion Controls
-- Add **Ignore/Unignore** option to Discussion Controls
-- Add **Mark Read/Unread** option to Discussion Controls
+![The discussion controls](screenshots/controls.png)
 
-![](https://raw.githubusercontent.com/datlechin/static/main/datlechin-flarum-add-like-controls.demo.png)
+## Features
+
+- **Like** and **Unlike** the first post. Requires Likes, and follows its "Like posts" permission.
+- **Ignore** a discussion. Requires Subscriptions.
+- **Mark read** and **Mark unread**.
+
+The options are shown to signed-in users in every discussion list.
 
 ## Installation
 
-Install with composer:
+Requires Flarum 2.0 and PHP 8.2.
 
 ```sh
 composer require datlechin/flarum-add-like-controls:"*"
